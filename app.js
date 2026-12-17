@@ -70,31 +70,128 @@
   const lessonState = (id) => S.lessons[id] || {};
   const isDone = (id) => (lessonState(id).best || 0) >= 70;
 
-  /* ───────────── Sesli okuma (Web Speech API) ───────────── */
-  const TTS = {
-    ok: "speechSynthesis" in window,
+  /* ───────────── Ses ─────────────
+     1. Önce hazır kayıt: audio-<seviye>.js dosyalarındaki doğal ses (Piper "Thorsten", CC0).
+     2. Kayıt yoksa: tarayıcının Almanca sesi (Web Speech API), en iyi ses otomatik seçilir. */
+  const audioKey = (text) => String(text).replace(/\s*\(.*?\)/g, "").replace(/\s+/g, " ").trim();
+  /* Robotik "Eloquence" sesleri (iOS/macOS) ve efekt sesleri asla otomatik seçilmez. */
+  const BAD_VOICE = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+  function voiceScore(v) {
+    let s = 0;
+    if (/premium|enhanced|geliştirilmiş|natural|neural|online|wavenet/i.test(v.name)) s += 100;
+    if (/google/i.test(v.name)) s += 40;
+    if (/\b(anna|helena|petra|markus|yannick|martin|katja|conrad|amala|killian|hedda|stefan|vicki|seraphina|florian)\b/i.test(v.name)) s += 30;
+    if (/de[-_]DE/i.test(v.lang)) s += 10;
+    if (BAD_VOICE.test(v.name)) s -= 500;
+    return s;
+  }
+  const SILENT_MP3 = "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=";
+
+  const SPEECH = {
+    tts: "speechSynthesis" in window,
+    voices: [],
     voice: null,
+    el: null,
+    btn: null,
+    unlocked: false,
+    packs: {}, // seviye → Promise
     init() {
-      if (!this.ok) { document.documentElement.classList.add("no-tts"); return; }
-      const pick = () => {
-        const vs = speechSynthesis.getVoices().filter((v) => /^de(-|_|$)/i.test(v.lang));
-        this.voice = vs.find((v) => /google/i.test(v.name)) || vs.find((v) => /de-DE/i.test(v.lang)) || vs[0] || null;
+      this.el = new Audio();
+      this.el.preload = "auto";
+      this.el.addEventListener("ended", () => this.setPlaying(null));
+      this.el.addEventListener("error", () => this.setPlaying(null));
+      if (this.tts) {
+        const load = () => {
+          this.voices = speechSynthesis.getVoices().filter((v) => /^de([-_]|$)/i.test(v.lang));
+          this.pickVoice();
+        };
+        load();
+        speechSynthesis.addEventListener?.("voiceschanged", load);
+        setTimeout(load, 800); // Safari: voiceschanged her zaman gelmez
+      }
+      /* iPad/iPhone: ses ancak bir dokunuşla başlatılabilir. İlk dokunuşta sessizce "kilidi aç". */
+      const unlock = () => {
+        if (this.unlocked) return;
+        this.unlocked = true;
+        try { this.el.src = SILENT_MP3; const p = this.el.play(); if (p) p.catch(() => {}); } catch (e) {}
+        if (this.tts) { try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
       };
-      pick();
-      speechSynthesis.addEventListener("voiceschanged", pick);
+      ["pointerdown", "keydown", "touchend"].forEach((ev) => document.addEventListener(ev, unlock, { capture: true, passive: true }));
     },
-    speak(text, slow) {
-      if (!this.ok) { toast("Tarayıcın sesli okumayı desteklemiyor."); return; }
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text.replace(/\s*\(.*?\)/g, ""));
+    pickVoice() {
+      const chosen = S.settings.voice && this.voices.find((v) => v.voiceURI === S.settings.voice);
+      this.voice = chosen || this.voices.slice().sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
+    },
+    /* Ses paketi: audio-a1.js gibi bir dosya, window.AUDIO_PACKS["A1"] = { "metin": "base64 mp3" } yazar. */
+    loadPack(level) {
+      if (!level) return Promise.resolve();
+      const id = level.toLowerCase();
+      if (!this.packs[id]) {
+        this.packs[id] = new Promise((resolve) => {
+          const s = document.createElement("script");
+          s.src = "audio-" + id + ".js";
+          s.async = true;
+          s.onload = s.onerror = () => resolve();
+          document.head.appendChild(s);
+        });
+      }
+      return this.packs[id];
+    },
+    clip(text) {
+      const packs = window.AUDIO_PACKS || {};
+      const key = audioKey(text);
+      for (const k in packs) if (packs[k][key]) return packs[k][key];
+      return null;
+    },
+    hasRecordings() { return Object.keys(window.AUDIO_PACKS || {}).length > 0; },
+    setPlaying(btn) {
+      if (this.btn) this.btn.classList.remove("playing");
+      this.btn = btn || null;
+      if (this.btn) this.btn.classList.add("playing");
+    },
+    stop() {
+      try { this.el.pause(); } catch (e) {}
+      if (this.tts && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+      this.setPlaying(null);
+    },
+    rate(slow) {
+      const r = { 0.7: 0.8, 0.9: 1, 1: 1.15 }[Number(S.settings.rate)] || 1;
+      return slow ? Math.min(r, 0.75) : r;
+    },
+    speak(text, slow, btn) {
+      const key = audioKey(text);
+      if (!key) return;
+      this.stop();
+      const data = this.clip(key);
+      if (data) {
+        this.setPlaying(btn);
+        this.el.src = "data:audio/mpeg;base64," + data;
+        this.el.playbackRate = this.rate(slow);
+        if ("preservesPitch" in this.el) this.el.preservesPitch = true;
+        const p = this.el.play();
+        if (p) p.catch(() => { this.setPlaying(null); this.speakTTS(key, slow, btn); });
+        return;
+      }
+      this.speakTTS(key, slow, btn);
+    },
+    speakTTS(text, slow, btn) {
+      if (!this.tts) { toast("Bu tarayıcı sesli okumayı desteklemiyor. Ayarlar sayfasına bak."); return; }
+      const u = new SpeechSynthesisUtterance(text);
       u.lang = "de-DE";
       if (this.voice) u.voice = this.voice;
-      const base = Number(S.settings.rate) || 0.9;
-      u.rate = slow ? Math.max(0.5, base - 0.35) : base;
-      speechSynthesis.speak(u);
+      u.rate = (slow ? 0.65 : 0.9) * this.rate(false);
+      u.onstart = () => this.setPlaying(btn);
+      u.onend = () => this.setPlaying(null);
+      u.onerror = (e) => {
+        this.setPlaying(null);
+        if (e.error !== "interrupted" && e.error !== "canceled") toast("Ses çalınamadı. Cihazın sessizde olmadığından emin ol.");
+      };
+      this.lastUtterance = u; // Safari: referans tutulmazsa konuşma yarıda kesilebilir
+      // cancel() hemen ardından speak() bazı tarayıcılarda konuşmayı yutar: kısa bir ara ver.
+      setTimeout(() => speechSynthesis.speak(u), 60);
     }
   };
-  const speakBtn = (text, extra = "") => `<button type="button" class="speak ${extra}" data-say="${esc(text)}" aria-label="Dinle: ${esc(text)}" title="Dinle">${ICON.speak}</button>`;
+  const speakBtn = (text, extra = "") => `<button type="button" class="speak ${extra}" data-say="${esc(text)}" aria-label="Dinle: ${esc(audioKey(text))}" title="Dinle">${ICON.speak}</button>`;
 
   /* ───────────── Toast ───────────── */
   let toastTimer;
@@ -141,7 +238,8 @@
   function router() {
     const path = decodeURIComponent(location.hash.replace(/^#/, "")) || "/";
     if (cleanup) { cleanup(); cleanup = null; }
-    if (TTS.ok) speechSynthesis.cancel();
+    SPEECH.stop();
+    if (MENU.open) MENU.set(false, true);
     const main = $("#main");
     for (const [re, fn, nav] of routes) {
       const m = re.exec(path);
@@ -303,6 +401,7 @@
     }
     const L = LESSONS[id];
     S.lessons[id] = Object.assign({}, S.lessons[id], { opened: true, last: today() });
+    SPEECH.loadPack(u.level);
     save(); markActive();
     const idx = UNITS.indexOf(u);
     const prev = UNITS[idx - 1], nxt = UNITS[idx + 1];
@@ -316,6 +415,7 @@
       </header>
       <p class="intro">${L.intro}</p>
       ${L.sections.map(renderSection).join("")}
+      ${L.summary ? `<section class="block recap"><h2>Kısaca</h2><ol>${L.summary.map((x) => `<li>${x}</li>`).join("")}</ol></section>` : ""}
       <div class="lesson-foot">
         <a class="btn btn-primary" href="#/ders/${id}/test">Alıştırmalara başla (${L.exercises.length} soru) ${ICON.arrow}</a>
         <span class="spacer"></span>
@@ -339,12 +439,24 @@
         <div class="quiz-top"><div class="bar"><span style="width:${(i / items.length) * 100}%"></span></div><span class="quiz-count">${i + 1} / ${items.length}</span></div>`;
     }
 
+    const onKey = (e) => {
+      if (e.target.matches("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+      const n = Number(e.key);
+      if (n >= 1 && n <= 9) {
+        const btns = $$(".option:not([disabled]), .art-btn:not([disabled])");
+        if (btns[n - 1]) { e.preventDefault(); btns[n - 1].click(); }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    cleanup = () => document.removeEventListener("keydown", onKey);
+
     function show() {
       if (i >= items.length) return finish();
       const q = items[i];
       let body = "";
       if (q.t === "mc") {
-        body = `<div class="q-text">${esc(q.q)}</div><div class="options">${q.o.map((o, k) => `<button type="button" class="option" data-k="${k}">${esc(o)}</button>`).join("")}</div>`;
+        body = `<div class="q-text">${esc(q.q)}</div><div class="options">${q.o.map((o, k) => `<button type="button" class="option" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+          <p class="kbd-hint">Klavyeyle: ${q.o.map((_, k) => `<kbd>${k + 1}</kbd>`).join(" ")}</p>`;
       } else if (q.t === "fill") {
         const parts = q.q.split("___");
         body = `<div class="fill-line" lang="de">${esc(parts[0])}<input class="input inline" lang="de" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cevap">${esc(parts[1] || "")}</div>
@@ -361,7 +473,8 @@
           <input class="input" lang="de" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Cevap" placeholder="Buraya yaz…">${umlautBar()}`;
       } else if (q.t === "art") {
         body = `<div class="art-noun" lang="de">${esc(q.n)}</div><div class="q-hint">${esc(q.tr)}</div>
-          <div class="art-buttons">${["der", "die", "das"].map((a) => `<button type="button" class="art-btn ${a}" data-art="${a}">${a}</button>`).join("")}</div>`;
+          <div class="art-buttons">${["der", "die", "das"].map((a) => `<button type="button" class="art-btn ${a}" data-art="${a}" lang="de">${a}</button>`).join("")}</div>
+          <p class="kbd-hint">Klavyeyle: <kbd>1</kbd> der · <kbd>2</kbd> die · <kbd>3</kbd> das</p>`;
       }
       const needsCheck = q.t === "fill" || q.t === "listen" || q.t === "order";
       main.innerHTML = `<div class="narrow">${header()}
@@ -371,7 +484,7 @@
         <div class="quiz-actions">${needsCheck ? `<button type="button" class="btn btn-primary" id="check">Kontrol et</button><button type="button" class="btn btn-ghost" id="skip">Bilmiyorum</button>` : ""}</div>
       </div>`;
       bind(q);
-      if (q.t === "listen") setTimeout(() => TTS.speak(q.de), 250);
+      if (q.t === "listen") setTimeout(() => SPEECH.speak(q.de, false, $(".speak.lg")), 250);
       const inp = $("#ans");
       if (inp && window.matchMedia("(pointer:fine)").matches) inp.focus();
     }
@@ -397,7 +510,7 @@
         actions.innerHTML = `<button type="button" class="btn btn-primary" id="next">${i + 1 < items.length ? "Devam et" : "Sonucu gör"} ${ICON.arrow}</button>`;
         $("#next").focus();
         $("#next").onclick = () => { i++; show(); };
-        if (q.t === "order") TTS.speak(correctText);
+        if (q.t === "order") SPEECH.speak(correctText);
       };
 
       if (q.t === "mc") {
@@ -414,7 +527,7 @@
           $$(".art-btn").forEach((x) => { x.disabled = true; if (x.dataset.art === q.a) x.classList.add("picked", "right-pick"); });
           if (!ok) b.classList.add("picked", "wrong-pick");
           done(ok, q.a + " " + q.n);
-          TTS.speak(q.a + " " + q.n);
+          SPEECH.speak(q.a + " " + q.n);
         });
       }
       if (q.t === "fill" || q.t === "listen") {
@@ -485,13 +598,20 @@
     return "";
   }
 
+  /* Ses paketlerini yükle, sonra çiz (kullanıcı bu arada başka sayfaya geçtiyse çizme). */
+  function withPacks(levels, fn) {
+    const h = location.hash;
+    Promise.all([...new Set(levels)].map((l) => SPEECH.loadPack(l))).then(() => { if (location.hash === h) fn(); });
+  }
+  const readyLevels = () => [...new Set(readyUnits().map((u) => u.level))];
+
   function viewLessonQuiz(main, id) {
     const u = unitById(id);
     if (!u || !u.ready) return router404(main);
     const L = LESSONS[id];
     const idx = UNITS.indexOf(u);
     const nxt = UNITS.slice(idx + 1).find((x) => x.ready);
-    runQuiz(main, {
+    withPacks([u.level], () => runQuiz(main, {
       title: u.tr,
       items: L.exercises.slice(),
       backHref: "#/ders/" + id,
@@ -507,7 +627,7 @@
         S.tests = S.tests.slice(0, 50);
         save();
       }
-    });
+    }));
   }
 
   /* ───────────── Gramer ───────────── */
@@ -591,11 +711,11 @@
   function viewSpecialTest(main, key) {
     const t = SPECIAL[key];
     if (!t) return router404(main);
-    runQuiz(main, {
+    withPacks(readyLevels(), () => runQuiz(main, {
       title: t.title, items: t.make(), backHref: "#/testler", backLabel: "Testler",
       nextHref: "#/testler", nextLabel: "Testlere dön",
       onFinish(pct) { S.tests.unshift({ name: t.title, pct, date: new Date().toISOString() }); S.tests = S.tests.slice(0, 50); save(); }
-    });
+    }));
   }
 
   /* ───────────── Kelime kartları (Leitner sistemi) ───────────── */
@@ -644,10 +764,10 @@
           <button type="button" class="btn" data-r="1">Zorlandım<small>aynı kutu</small></button>
           <button type="button" class="btn btn-primary" data-r="2">Bildim<small>sonraki kutu</small></button>
         </div></div>`;
-      if (dir === "de") TTS.speak(v.de);
+      if (dir === "de") SPEECH.speak(v.de);
       $("#flip").onclick = () => {
         $("#back").hidden = false; $("#tap").hidden = true; $("#rate").hidden = false;
-        if (dir === "tr") TTS.speak(v.de);
+        if (dir === "tr") SPEECH.speak(v.de);
       };
       $$("#rate [data-r]").forEach((b) => b.onclick = () => {
         const r = Number(b.dataset.r);
@@ -671,7 +791,7 @@
     };
     document.addEventListener("keydown", onKey);
     cleanup = () => document.removeEventListener("keydown", onKey);
-    draw();
+    withPacks(deck.map((v) => unitById(v.lesson).level), draw);
   }
 
   /* ───────────── Ayarlar ───────────── */
@@ -700,18 +820,35 @@
     if (["system", "light", "dark"].includes(st.theme)) s.settings.theme = st.theme;
     if ([0.7, 0.9, 1].includes(Number(st.rate))) s.settings.rate = Number(st.rate);
     if (["de", "tr"].includes(st.cardDir)) s.settings.cardDir = st.cardDir;
+    if (typeof st.voice === "string" && st.voice.length < 300) s.settings.voice = st.voice;
     return s;
   }
   function viewSettings(main) {
+    if (!viewSettings.packed) { viewSettings.packed = true; SPEECH.loadPack(LEVELS[0].id).then(() => { if (location.hash === "#/ayarlar") viewSettings(main); }); }
     const th = S.settings.theme;
     main.innerHTML = `<div class="narrow">
       <div class="page-head"><h1>Ayarlar</h1><p>İlerlemen bu cihazdaki tarayıcıda saklanır. Başka bir cihaza geçmek için dışa aktar / içe aktar kullan.</p></div>
       <div class="settings">
         <div class="setting"><div class="label"><b>Tema</b><small>Açık, koyu ya da cihaz ayarı</small></div>
           <div class="seg" role="group" aria-label="Tema">${[["system", "Sistem"], ["light", "Açık"], ["dark", "Koyu"]].map(([k, l]) => `<button type="button" data-theme-set="${k}" aria-pressed="${th === k}">${l}</button>`).join("")}</div></div>
-        <div class="setting"><div class="label"><b>Okuma hızı</b><small>Sesli okumanın hızı</small></div>
-          <div class="seg" role="group" aria-label="Okuma hızı">${[[0.7, "Yavaş"], [0.9, "Normal"], [1, "Hızlı"]].map(([k, l]) => `<button type="button" data-rate="${k}" aria-pressed="${Number(S.settings.rate) === k}">${l}</button>`).join("")}</div>
+        <div class="setting"><div class="label"><b>Ses</b><small>${SPEECH.hasRecordings() ? "Doğal ses kayıtları kullanılıyor. Kaydı olmayan metinlerde tarayıcının sesi devreye girer." : "Tarayıcının Almanca sesi kullanılıyor."}</small></div>
           ${speakBtn("Guten Tag! Wie geht es Ihnen?")}</div>
+        <div class="setting"><div class="label"><b>Okuma hızı</b><small>Kayıtlar ve tarayıcı sesi için</small></div>
+          <div class="seg" role="group" aria-label="Okuma hızı">${[[0.7, "Yavaş"], [0.9, "Normal"], [1, "Hızlı"]].map(([k, l]) => `<button type="button" data-rate="${k}" aria-pressed="${Number(S.settings.rate) === k}">${l}</button>`).join("")}</div></div>
+        <div class="setting"><div class="label"><label for="voiceSel"><b>Tarayıcı sesi</b></label><small>${SPEECH.tts ? (SPEECH.voices.length ? SPEECH.voices.length + " Almanca ses bulundu." : "Bu cihazda Almanca ses bulunamadı.") : "Bu tarayıcı sesli okumayı desteklemiyor."}</small></div>
+          ${SPEECH.voices.length ? `<select id="voiceSel" class="input select">
+            <option value="">Otomatik (en iyisi seçilir)</option>
+            ${SPEECH.voices.slice().sort((a, b) => voiceScore(b) - voiceScore(a)).map((v) => `<option value="${esc(v.voiceURI)}" ${S.settings.voice === v.voiceURI ? "selected" : ""}>${esc(v.name)}${BAD_VOICE.test(v.name) ? " (robotik)" : ""}</option>`).join("")}
+          </select>
+          <button type="button" class="btn" id="voiceTest">Tarayıcı sesini dene</button>` : ""}</div>
+        <details class="help">
+          <summary>Ses gelmiyor ya da kötü geliyor mu?</summary>
+          <ul>
+            <li><b>iPad / iPhone:</b> Yan taraftaki sessiz anahtarını kapat ve ses düzeyini aç.</li>
+            <li><b>Daha iyi tarayıcı sesi (iPad / iPhone):</b> Ayarlar → Erişilebilirlik → Seslendirilen İçerik → Sesler → Almanca. Adında "Geliştirilmiş" ya da "Premium" geçen bir sesi (ör. Anna) indir, sonra yukarıdan seç.</li>
+            <li><b>Bilgisayar:</b> En doğal tarayıcı sesleri Microsoft Edge'de ("Natural" adlı sesler) ve Chrome'da ("Google Deutsch") bulunur.</li>
+          </ul>
+        </details>
         <div class="setting"><div class="label"><b>İlerlemeyi dışa aktar</b><small>Yedek dosyası indir</small></div><button type="button" class="btn" id="export">Dosyayı indir</button></div>
         <div class="setting"><div class="label"><b>İlerlemeyi içe aktar</b><small>Daha önce indirdiğin dosyayı yükle</small></div>
           <label class="btn" for="importFile">Dosya seç</label><input id="importFile" type="file" accept="application/json,.json" hidden></div>
@@ -720,7 +857,12 @@
       <p class="muted" style="font-size:14px;margin-top:20px">Sesli okuma için tarayıcının Almanca sesi kullanılır. Ses gelmiyorsa telefonunda/bilgisayarında Almanca konuşma sesi yüklü olduğundan emin ol. En iyi sonuç Chrome ve Safari'de alınır.</p>
     </div>`;
     $$("[data-theme-set]").forEach((b) => b.onclick = () => { S.settings.theme = b.dataset.themeSet; save(); applyTheme(); viewSettings(main); });
-    $$("[data-rate]").forEach((b) => b.onclick = () => { S.settings.rate = Number(b.dataset.rate); save(); viewSettings(main); TTS.speak("Guten Tag!"); });
+    $$("[data-rate]").forEach((b) => b.onclick = () => { S.settings.rate = Number(b.dataset.rate); save(); viewSettings(main); SPEECH.speak("Guten Tag!"); });
+    const vs = $("#voiceSel");
+    if (vs) {
+      vs.onchange = () => { S.settings.voice = vs.value || undefined; save(); SPEECH.pickVoice(); SPEECH.speakTTS("Guten Tag! Wie geht es Ihnen?"); };
+      $("#voiceTest").onclick = () => SPEECH.speakTTS("Guten Tag! Wie geht es Ihnen?");
+    }
     $("#export").onclick = () => {
       const blob = new Blob([JSON.stringify(S, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
@@ -749,14 +891,81 @@
     };
   }
 
+  /* Sitede seslendirilebilen bütün metinler, seviyeye göre. Ses dosyalarını üretmek için kullanılır. */
+  window.__speechTexts = function () {
+    const out = {};
+    const add = (lv, t) => { const k = audioKey(t); if (k) (out[lv] = out[lv] || new Set()).add(k); };
+    readyUnits().forEach((u) => {
+      const L = LESSONS[u.id];
+      L.sections.forEach((sec) => {
+        if (sec.type === "vocab") sec.items.forEach((v) => { add(u.level, v.de); if (v.pl) add(u.level, v.de + ". " + v.pl); });
+        if (sec.type === "examples") sec.items.forEach((x) => add(u.level, x.de));
+      });
+      L.exercises.forEach((e) => {
+        if (e.t === "listen") add(u.level, e.de);
+        if (e.t === "art") add(u.level, e.a + " " + e.n);
+        if (e.t === "order") add(u.level, e.a[0] + ((e.tr || "").trim().endsWith("?") ? "?" : "."));
+      });
+    });
+    // Artikel antrenmanı, kelimelerden de soru üretir
+    allVocab().forEach((v) => { const sp = splitArticle(v.de); if (sp) add(unitById(v.lesson).level, sp.art + " " + sp.noun); });
+    ["Guten Tag! Wie geht es Ihnen?", "Guten Tag!"].forEach((t) => add(LEVELS[0].id, t));
+    const res = {};
+    for (const k in out) res[k] = [...out[k]];
+    return res;
+  };
+
+  /* ───────────── Yan menü (telefon ve tablet) ───────────── */
+  const MENU = {
+    mq: window.matchMedia("(max-width: 900px)"),
+    open: false,
+    init() {
+      this.nav = $("#menu"); this.btn = $("#menuBtn"); this.scrim = $("#scrim");
+      this.btn.onclick = () => this.set(!this.open);
+      $("#menuClose").onclick = () => this.set(false);
+      this.scrim.onclick = () => this.set(false);
+      document.addEventListener("keydown", (e) => {
+        if (!this.open) return;
+        if (e.key === "Escape") { e.preventDefault(); this.set(false); return; }
+        if (e.key === "Tab") { // odak menünün içinde kalsın
+          const f = $$("a, button", this.nav);
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      const onMq = () => { if (!this.mq.matches) this.set(false, true); this.sync(); };
+      this.mq.addEventListener ? this.mq.addEventListener("change", onMq) : this.mq.addListener(onMq);
+      this.sync();
+    },
+    sync() {
+      const hidden = this.mq.matches && !this.open;
+      this.nav.inert = hidden;
+      hidden ? this.nav.setAttribute("aria-hidden", "true") : this.nav.removeAttribute("aria-hidden");
+    },
+    set(open, silent) {
+      if (open === this.open) return;
+      this.open = open;
+      document.body.classList.toggle("menu-open", open);
+      this.btn.setAttribute("aria-expanded", String(open));
+      this.btn.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+      this.scrim.hidden = !open;
+      this.sync();
+      if (silent) return;
+      if (open) (this.nav.querySelector("a.active") || this.nav.querySelector("a")).focus();
+      else this.btn.focus({ preventScroll: true });
+    }
+  };
+
   /* ───────────── Başlat ───────────── */
   document.addEventListener("click", (e) => {
     const say = e.target.closest("[data-say]");
-    if (say) { e.preventDefault(); TTS.speak(say.dataset.say); return; }
+    if (say) { e.preventDefault(); SPEECH.speak(say.dataset.say, false, say); return; }
     const slow = e.target.closest("[data-slow]");
-    if (slow) { e.preventDefault(); TTS.speak(slow.dataset.slow, true); }
+    if (slow) { e.preventDefault(); SPEECH.speak(slow.dataset.slow, true, slow); }
   });
-  TTS.init();
+  SPEECH.init();
+  MENU.init();
   applyTheme();
   window.addEventListener("hashchange", router);
   router();

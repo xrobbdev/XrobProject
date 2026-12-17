@@ -1,8 +1,19 @@
-/* Kurs haritası: A1 → B2.
-   ready: true olan ünitelerin içeriği data/lessons-*.js dosyalarında bulunur.
-   Yeni bir ders eklemek için: LESSONS içine aynı id ile içerik ekle ve burada ready: true yap. */
+/* Kurs haritası: A0 (hazırlık) → B2.
+   Bir ünitenin içeriği lessons-*.js dosyalarında aynı id ile varsa ünite otomatik olarak açılır. */
 window.COURSE = {
   levels: [
+    {
+      id: "A0",
+      title: "A0 · Hazırlık",
+      desc: "Hiç Almanca bilmeyenler için: dilin Türkçe'ye göre nasıl çalıştığı, harfler, ilk cümleler ve derslerde geçen gramer terimleri.",
+      units: [
+        { id: "a0-01", de: "Deutsch – ein erster Blick", tr: "Almanca'ya ilk bakış" },
+        { id: "a0-02", de: "Wörter, die du schon kennst", tr: "Zaten bildiğin kelimeler" },
+        { id: "a0-03", de: "Buchstaben & Buchstabieren", tr: "Harflerin adları ve heceleme" },
+        { id: "a0-04", de: "Erste Sätze", tr: "İlk cümleler: hayat kurtaran ifadeler" },
+        { id: "a0-05", de: "Grammatik-Wörter", tr: "Gramer terimleri sözlüğü" }
+      ]
+    },
     {
       id: "A1",
       title: "A1 · Başlangıç",

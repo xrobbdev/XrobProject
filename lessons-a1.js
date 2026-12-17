@@ -87,6 +87,11 @@ window.LESSONS["a1-01"] = {
         "<p>✗ <i>Wien</i> → \"wien\" &nbsp; ✓ \"vi:n\" &nbsp;(w = v, ie = uzun i)</p>"
     }
   ],
+  summary: [
+    "z = <b>ts</b>, v = <b>f</b>, w = <b>v</b>, j = <b>y</b>, sch = <b>ş</b>.",
+    "ei = <b>ay</b>, ie = <b>uzun i</b>, eu/äu = <b>oy</b>.",
+    "Bütün isimler büyük harfle başlar."
+  ],
   exercises: [
     { t: "mc", q: "\"Zeit\" (zaman) kelimesi nasıl okunur?", o: ["zeyt", "tsayt", "zayt", "tseyt"], a: 1, ex: "z = ts, ei = ay → tsayt." },
     { t: "mc", q: "\"Wasser\" (su) kelimesindeki W harfi nasıl okunur?", o: ["w (İngilizce gibi)", "v", "f"], a: 1, ex: "Almanca'da w harfi Türkçe'deki v gibi okunur." },
@@ -175,6 +180,11 @@ window.LESSONS["a1-02"] = {
         "<p>✗ Doktora: \"Wie heißt du?\" &nbsp; ✓ \"Wie heißen Sie?\"</p>"
     }
   ],
+  summary: [
+    "Selam: <i>Hallo / Guten Tag</i>; veda: <i>Tschüss / Auf Wiedersehen</i>.",
+    "Tanışma: <i>Ich heiße … Ich komme aus der Türkei. Ich wohne in …</i>",
+    "<b>du</b> = sen, <b>Sie</b> = siz (resmî). Emin değilsen Sie."
+  ],
   exercises: [
     { t: "mc", q: "Akşam bir mağazaya girerken nasıl selam verirsin?", o: ["Gute Nacht!", "Guten Abend!", "Guten Morgen!"], a: 1, ex: "Gute Nacht sadece yatmadan önce veda için kullanılır." },
     { t: "fill", q: "Ich ___ Ayşe.", a: ["heiße"], h: "Adım Ayşe.", ex: "heißen → ich heiße." },
@@ -182,8 +192,8 @@ window.LESSONS["a1-02"] = {
     { t: "mc", q: "Doktora adını sorarken hangisini kullanırsın?", o: ["Wie heißt du?", "Wie heißen Sie?"], a: 1, ex: "Resmî ortamda Sie kullanılır." },
     { t: "order", w: ["Ich", "wohne", "in", "Berlin"], a: ["Ich wohne in Berlin"], tr: "Berlin'de oturuyorum." },
     { t: "order", w: ["Woher", "kommen", "Sie"], a: ["Woher kommen Sie"], tr: "Nerelisiniz?" },
-    { t: "mc", q: "\"Tschüss!\" ne demek?", o: ["Teşekkürler!", "Hoşça kal!", "Affedersiniz!"], a: 1 },
-    { t: "mc", q: "\"Gute Nacht!\" ne zaman söylenir?", o: ["Akşam birine rastlayınca", "Yatmaya giderken / gece vedalaşırken", "Sabah"], a: 1 },
+    { t: "mc", q: "\"Tschüss!\" ne demek?", o: ["Teşekkürler!", "Hoşça kal!", "Affedersiniz!"], a: 1, ex: "Tschüss = samimi veda. Resmî vedası: Auf Wiedersehen." },
+    { t: "mc", q: "\"Gute Nacht!\" ne zaman söylenir?", o: ["Akşam birine rastlayınca", "Yatmaya giderken / gece vedalaşırken", "Sabah"], a: 1, ex: "Gute Nacht sadece vedalaşırken ya da yatmadan önce söylenir. Akşam selamı: Guten Abend." },
     { t: "fill", q: "Wie geht es ___? – Gut, danke!", a: ["Ihnen"], h: "Nasılsınız? (resmî)", ex: "Wie geht es Ihnen? = Nasılsınız?" },
     { t: "listen", de: "Freut mich!", tr: "Memnun oldum!", p: "Duyduğun ifadeyi yaz." },
     { t: "listen", de: "Ich spreche ein bisschen Deutsch.", tr: "Biraz Almanca konuşuyorum.", p: "Duyduğun cümleyi yaz." }
@@ -260,13 +270,18 @@ window.LESSONS["a1-03"] = {
         "<p>✗ dreizig &nbsp; ✓ dreißig</p>"
     }
   ],
+  summary: [
+    "0–12 ezberlenir; 13–19: sayı + zehn (sechzehn, siebzehn).",
+    "21'den sonra birler önce: <i>einundzwanzig</i> = bir-ve-yirmi.",
+    "<i>Wie alt bist du? – Ich bin … Jahre alt.</i> / <i>Was kostet das?</i>"
+  ],
   exercises: [
     { t: "mc", q: "47 nasıl söylenir?", o: ["vierzigsieben", "siebenundvierzig", "siebzigvier"], a: 1, ex: "Önce birler: sieben + und + vierzig." },
-    { t: "mc", q: "\"sechzehn\" kaçtır?", o: ["6", "16", "60"], a: 1 },
+    { t: "mc", q: "\"sechzehn\" kaçtır?", o: ["6", "16", "60"], a: 1, ex: "sechs (6) + zehn (10) = sechzehn. sechs'teki s düşer." },
     { t: "mc", q: "30 hangisi?", o: ["dreizig", "dreißig", "dreizehn"], a: 1, ex: "dreizehn = 13." },
     { t: "fill", q: "23 = drei___zwanzig", a: ["und"], h: "Aradaki bağlaç", ex: "dreiundzwanzig" },
-    { t: "fill", q: "Wie ___ bist du? – Ich bin 19.", a: ["alt"], h: "Kaç yaşındasın?" },
-    { t: "mc", q: "\"Ich bin dreißig Jahre alt.\" ne demek?", o: ["13 yaşındayım.", "30 yaşındayım.", "3 yıldır buradayım."], a: 1 },
+    { t: "fill", q: "Wie ___ bist du? – Ich bin 19.", a: ["alt"], h: "Kaç yaşındasın?", ex: "Yaş sorusu: Wie alt bist du? (Kaç yaşındasın?) Cevap: Ich bin … Jahre alt." },
+    { t: "mc", q: "\"Ich bin dreißig Jahre alt.\" ne demek?", o: ["13 yaşındayım.", "30 yaşındayım.", "3 yıldır buradayım."], a: 1, ex: "dreißig = 30, Jahre alt = yaşında. (13 = dreizehn)" },
     { t: "order", w: ["Das", "kostet", "zwölf", "Euro"], a: ["Das kostet zwölf Euro"], tr: "Bu 12 euro." },
     { t: "order", w: ["Was", "kostet", "das"], a: ["Was kostet das"], tr: "Bu ne kadar?" },
     { t: "listen", de: "achtundfünfzig", a: ["58", "achtundfünfzig"], tr: "58", p: "Duyduğun sayıyı rakamla yaz." },
@@ -361,6 +376,11 @@ window.LESSONS["a1-04"] = {
         "<p>✗ die Buchs &nbsp; ✓ die Bücher <small>(çoğulu her zaman kelimeyle birlikte öğren)</small></p>"
     }
   ],
+  summary: [
+    "Her isim bir artikelle gelir: <b class='g-der'>der</b>, <b class='g-die'>die</b>, <b class='g-das'>das</b>.",
+    "Belirsiz: ein (der, das), eine (die). Çoğulda hep <b>die</b>.",
+    "İpucu: -ung, -heit, -keit → die; -chen → das. Çoğulu kelimeyle birlikte öğren."
+  ],
   exercises: [
     { t: "art", n: "Tisch", a: "der", tr: "masa" },
     { t: "art", n: "Lampe", a: "die", tr: "lamba" },
@@ -371,8 +391,8 @@ window.LESSONS["a1-04"] = {
     { t: "art", n: "Wohnung", a: "die", tr: "daire" },
     { t: "mc", q: "___ Lampe ist neu. (bir lamba)", o: ["Ein", "Eine"], a: 1, ex: "die Lampe → eine Lampe." },
     { t: "fill", q: "Das ist ___ Buch. (bir)", a: ["ein"], h: "das Buch", ex: "das → ein." },
-    { t: "mc", q: "Çoğul isimlerin belirli artikeli hangisidir?", o: ["der", "die", "das", "isme göre değişir"], a: 1 },
-    { t: "mc", q: "\"das Kind\" kelimesinin çoğulu hangisi?", o: ["die Kinds", "die Kinder", "die Kinden"], a: 1 },
+    { t: "mc", q: "Çoğul isimlerin belirli artikeli hangisidir?", o: ["der", "die", "das", "isme göre değişir"], a: 1, ex: "Çoğulda cinsiyet farkı kalmaz: her zaman die. der Tisch → die Tische." },
+    { t: "mc", q: "\"das Kind\" kelimesinin çoğulu hangisi?", o: ["die Kinds", "die Kinder", "die Kinden"], a: 1, ex: "Nötr isimlerin çoğu -er ile çoğul yapar: das Kind → die Kinder." },
     { t: "mc", q: "\"Freiheit\" (özgürlük) kelimesinin artikeli büyük ihtimalle hangisi?", o: ["der", "die", "das"], a: 1, ex: "-heit ile biten isimler dişildir." }
   ]
 };
@@ -463,16 +483,21 @@ window.LESSONS["a1-05"] = {
         "<p>✗ Ich bin ein Student. &nbsp; ✓ Ich bin Student.</p>"
     }
   ],
+  summary: [
+    "Fiil kişiye göre ek alır: ich -e, du -st, er -t, wir -en, ihr -t, sie -en.",
+    "<b>sein</b>: bin, bist, ist, sind, seid, sind. <b>haben</b>: habe, hast, hat…",
+    "Almanca'da ayrı \"-iyor\" zamanı yok: <i>Ich arbeite</i> = çalışırım / çalışıyorum."
+  ],
   exercises: [
     { t: "fill", q: "Du ___ in Ankara. (wohnen)", a: ["wohnst"], h: "Ankara'da oturuyorsun.", ex: "du → -st." },
-    { t: "fill", q: "Wir ___ müde. (sein)", a: ["sind"], h: "Yorgunuz." },
-    { t: "fill", q: "Er ___ ein Auto. (haben)", a: ["hat"], h: "Onun bir arabası var." },
-    { t: "fill", q: "Ihr ___ Deutsch. (lernen)", a: ["lernt"], h: "Almanca öğreniyorsunuz." },
+    { t: "fill", q: "Wir ___ müde. (sein)", a: ["sind"], h: "Yorgunuz.", ex: "sein çekimi: wir sind (biz …-iz)." },
+    { t: "fill", q: "Er ___ ein Auto. (haben)", a: ["hat"], h: "Onun bir arabası var.", ex: "haben düzensizdir: er/sie/es hat." },
+    { t: "fill", q: "Ihr ___ Deutsch. (lernen)", a: ["lernt"], h: "Almanca öğreniyorsunuz.", ex: "ihr → -t eki: ihr lernt." },
     { t: "fill", q: "Sie ___ viel. (arbeiten) — o, kadın", a: ["arbeitet"], h: "O çok çalışıyor.", ex: "Kök -t ile bittiği için: arbeit-e-t." },
-    { t: "fill", q: "Ich ___ Lehrerin. (sein)", a: ["bin"], h: "Ben öğretmenim." },
+    { t: "fill", q: "Ich ___ Lehrerin. (sein)", a: ["bin"], h: "Ben öğretmenim.", ex: "sein: ich bin. Meslekte artikel yok: Ich bin Lehrerin." },
     { t: "mc", q: "\"Ben öğrenciyim\" hangisi?", o: ["Ich bin ein Student.", "Ich bin Student.", "Ich habe Student."], a: 1, ex: "Meslek ve statüde artikel kullanılmaz." },
-    { t: "mc", q: "\"Şu an Almanca öğreniyorum\" hangisi?", o: ["Ich bin Deutsch lernen.", "Ich lerne jetzt Deutsch.", "Ich lernen jetzt Deutsch."], a: 1 },
-    { t: "mc", q: "du ___? (sein)", o: ["bist", "ist", "bin"], a: 0 },
+    { t: "mc", q: "\"Şu an Almanca öğreniyorum\" hangisi?", o: ["Ich bin Deutsch lernen.", "Ich lerne jetzt Deutsch.", "Ich lernen jetzt Deutsch."], a: 1, ex: "Almanca'da ayrı bir \"-iyor\" zamanı yok: Ich lerne = öğrenirim / öğreniyorum. Fiil ich ile -e eki alır." },
+    { t: "mc", q: "du ___? (sein)", o: ["bist", "ist", "bin"], a: 0, ex: "sein: du bist (sen …-sin)." },
     { t: "order", w: ["Wir", "haben", "zwei", "Kinder"], a: ["Wir haben zwei Kinder"], tr: "İki çocuğumuz var." },
     { t: "listen", de: "Ich bin müde.", tr: "Yorgunum.", p: "Duyduğun cümleyi yaz." }
   ]
@@ -549,17 +574,22 @@ window.LESSONS["a1-06"] = {
         "<p>✗ Du kommst aus Izmir? (sadece tonlamayla) → konuşmada olur ama doğru yapı: <b>Kommst du</b> aus Izmir?</p>"
     }
   ],
+  summary: [
+    "Ana cümlede çekimli fiil <b>2. sırada</b>: <i>Heute gehe ich…</i>",
+    "W-sorusu: soru kelimesi + fiil + özne: <i>Wo wohnst du?</i>",
+    "Evet/hayır sorusu: fiil başa: <i>Kommst du?</i>"
+  ],
   exercises: [
     { t: "mc", q: "Hangisi doğru?", o: ["Morgen ich arbeite.", "Morgen arbeite ich.", "Morgen ich arbeiten."], a: 1, ex: "Fiil 2. pozisyonda, özne fiilden sonra." },
     { t: "order", w: ["Heute", "gehe", "ich", "ins", "Kino"], a: ["Heute gehe ich ins Kino", "Ich gehe heute ins Kino"], tr: "Bugün sinemaya gidiyorum." },
-    { t: "mc", q: "\"Nerede oturuyorsun?\"", o: ["Wo wohnst du?", "Woher wohnst du?", "Wo du wohnst?"], a: 0 },
-    { t: "fill", q: "___ kommst du? – Aus Bursa.", a: ["Woher"], h: "Nereden geliyorsun?" },
-    { t: "fill", q: "___ heißt du? – Ich heiße Can.", a: ["Wie"], h: "Adın ne?" },
+    { t: "mc", q: "\"Nerede oturuyorsun?\"", o: ["Wo wohnst du?", "Woher wohnst du?", "Wo du wohnst?"], a: 0, ex: "wo = nerede; soru kelimesinden sonra hemen fiil gelir: Wo wohnst du?" },
+    { t: "fill", q: "___ kommst du? – Aus Bursa.", a: ["Woher"], h: "Nereden geliyorsun?", ex: "woher = nereden. Cevap aus ile başlıyorsa soru woher'dir." },
+    { t: "fill", q: "___ heißt du? – Ich heiße Can.", a: ["Wie"], h: "Adın ne?", ex: "İsim sorarken wie (nasıl) kullanılır: Wie heißt du? (Kelimesi kelimesine: Nasıl adlandırılıyorsun?)" },
     { t: "order", w: ["Sprichst", "du", "Deutsch"], a: ["Sprichst du Deutsch"], tr: "Almanca konuşuyor musun?" },
-    { t: "mc", q: "\"warum\" ne demek?", o: ["ne zaman", "neden", "nereye"], a: 1 },
+    { t: "mc", q: "\"warum\" ne demek?", o: ["ne zaman", "neden", "nereye"], a: 1, ex: "warum = neden. (wann = ne zaman, wohin = nereye)" },
     { t: "fill", q: "___ kostet das? – Fünf Euro.", a: ["Was", "Wie viel"], h: "Bu ne kadar?", ex: "\"Was kostet das?\" ve \"Wie viel kostet das?\" ikisi de doğru." },
     { t: "order", w: ["Wann", "beginnt", "der", "Kurs"], a: ["Wann beginnt der Kurs"], tr: "Kurs ne zaman başlıyor?" },
-    { t: "mc", q: "Evet/hayır sorusunda fiil nerede olur?", o: ["Başta", "İkinci sırada", "Sonda"], a: 0 },
+    { t: "mc", q: "Evet/hayır sorusunda fiil nerede olur?", o: ["Başta", "İkinci sırada", "Sonda"], a: 0, ex: "Evet/hayır sorusunda Türkçe'deki mı/mi ekinin yerine fiil başa geçer: Kommst du?" },
     { t: "listen", de: "Wo ist der Bahnhof?", tr: "Tren istasyonu nerede?", p: "Duyduğun soruyu yaz." }
   ]
 };
@@ -652,15 +682,20 @@ window.LESSONS["a1-07"] = {
         "<p>✗ Er esst. &nbsp; ✓ Er <b>isst</b>.</p>"
     }
   ],
+  summary: [
+    "Nesne (Akkusativ): sadece eril değişir: der → <b>den</b>, ein → <b>einen</b>.",
+    "İsim olumsuzlanırken <b>kein</b>, geri kalan her şeyde <b>nicht</b>.",
+    "Bazı fiillerin kökü değişir: du isst, du sprichst, du fährst."
+  ],
   exercises: [
     { t: "fill", q: "Ich habe ___ Bruder.", a: ["einen"], h: "Bir erkek kardeşim var. (der Bruder)", ex: "Eril + Akkusativ: ein → einen." },
-    { t: "fill", q: "Ich kaufe ___ Tisch.", a: ["den"], h: "Masayı satın alıyorum. (der Tisch)" },
+    { t: "fill", q: "Ich kaufe ___ Tisch.", a: ["den"], h: "Masayı satın alıyorum. (der Tisch)", ex: "der Tisch nesne olunca der → den olur (Akkusativ)." },
     { t: "mc", q: "Ich sehe ___ Frau.", o: ["die", "den", "der"], a: 0, ex: "Dişil isimler Akkusativ'de değişmez." },
     { t: "mc", q: "Arabam yok: Ich habe ___ Auto.", o: ["nicht", "kein", "keinen"], a: 1, ex: "das Auto → kein Auto." },
     { t: "mc", q: "Bugün çalışmıyorum: Ich arbeite heute ___.", o: ["kein", "nicht"], a: 1, ex: "Fiil olumsuzlanıyor → nicht." },
-    { t: "fill", q: "Wir haben ___ Zeit.", a: ["keine"], h: "Vaktimiz yok. (die Zeit)" },
-    { t: "fill", q: "Er ___ Brot. (essen)", a: ["isst"], h: "O ekmek yiyor." },
-    { t: "fill", q: "___ du Deutsch? (sprechen)", a: ["Sprichst"], h: "Almanca konuşuyor musun?" },
+    { t: "fill", q: "Wir haben ___ Zeit.", a: ["keine"], h: "Vaktimiz yok. (die Zeit)", ex: "die Zeit dişil → keine Zeit. İsmi olumsuzlarken kein kullanılır." },
+    { t: "fill", q: "Er ___ Brot. (essen)", a: ["isst"], h: "O ekmek yiyor.", ex: "essen kökü değişir: du isst, er isst." },
+    { t: "fill", q: "___ du Deutsch? (sprechen)", a: ["Sprichst"], h: "Almanca konuşuyor musun?", ex: "sprechen kökü değişir: du sprichst. Soruda fiil başa geçer." },
     { t: "mc", q: "Brauchst du ___ Stuhl?", o: ["ein", "einen", "eine"], a: 1, ex: "der Stuhl → einen Stuhl." },
     { t: "order", w: ["Ich", "möchte", "einen", "Kaffee"], a: ["Ich möchte einen Kaffee"], tr: "Bir kahve istiyorum." },
     { t: "order", w: ["Ich", "trinke", "keinen", "Tee"], a: ["Ich trinke keinen Tee"], tr: "Çay içmiyorum." },
@@ -759,18 +794,23 @@ window.LESSONS["a1-08"] = {
         "<p>✗ am acht Uhr &nbsp; ✓ <b>um</b> acht Uhr &nbsp;·&nbsp; ✗ um Montag &nbsp; ✓ <b>am</b> Montag</p>"
     }
   ],
+  summary: [
+    "<b>halb neun</b> = 8:30 (dokuza yarım var).",
+    "<b>um</b> + saat, <b>am</b> + gün.",
+    "Ayrılabilen fiil: ön ek sona gider: <i>Ich stehe um 7 auf.</i>"
+  ],
   exercises: [
     { t: "mc", q: "\"halb neun\" saat kaç?", o: ["9:30", "8:30", "9:00"], a: 1, ex: "halb neun = dokuza yarım saat var = 8:30." },
-    { t: "mc", q: "\"Viertel nach drei\" saat kaç?", o: ["3:15", "2:45", "3:45"], a: 0 },
-    { t: "mc", q: "\"Viertel vor zwölf\" saat kaç?", o: ["12:15", "11:45", "12:45"], a: 1 },
-    { t: "fill", q: "Ich stehe um sieben Uhr ___.", a: ["auf"], h: "Saat yedide kalkıyorum." },
-    { t: "fill", q: "Wir kaufen am Samstag ___.", a: ["ein"], h: "Cumartesi alışveriş yapıyoruz." },
-    { t: "fill", q: "___ Montag habe ich Deutschkurs.", a: ["Am"], h: "Pazartesi Almanca kursum var." },
-    { t: "fill", q: "Der Kurs beginnt ___ neun Uhr.", a: ["um"], h: "Kurs saat dokuzda başlıyor." },
+    { t: "mc", q: "\"Viertel nach drei\" saat kaç?", o: ["3:15", "2:45", "3:45"], a: 0, ex: "Viertel nach = çeyrek geçiyor: 3:15." },
+    { t: "mc", q: "\"Viertel vor zwölf\" saat kaç?", o: ["12:15", "11:45", "12:45"], a: 1, ex: "Viertel vor = çeyrek var: 12'ye çeyrek var = 11:45." },
+    { t: "fill", q: "Ich stehe um sieben Uhr ___.", a: ["auf"], h: "Saat yedide kalkıyorum.", ex: "aufstehen ayrılabilen fiil: auf cümlenin sonuna gider." },
+    { t: "fill", q: "Wir kaufen am Samstag ___.", a: ["ein"], h: "Cumartesi alışveriş yapıyoruz.", ex: "einkaufen ayrılabilen fiil: ein cümlenin sonuna gider." },
+    { t: "fill", q: "___ Montag habe ich Deutschkurs.", a: ["Am"], h: "Pazartesi Almanca kursum var.", ex: "Günlerle am kullanılır: am Montag. Saatle um: um neun Uhr." },
+    { t: "fill", q: "Der Kurs beginnt ___ neun Uhr.", a: ["um"], h: "Kurs saat dokuzda başlıyor.", ex: "Saatle um kullanılır: um neun Uhr." },
     { t: "fill", q: "Der Film ___ um acht Uhr an. (anfangen)", a: ["fängt"], h: "Film sekizde başlıyor.", ex: "anfangen kökü değişir: er fängt … an." },
     { t: "order", w: ["Ich", "rufe", "dich", "morgen", "an"], a: ["Ich rufe dich morgen an"], tr: "Seni yarın arayacağım." },
     { t: "order", w: ["Wann", "stehst", "du", "auf"], a: ["Wann stehst du auf"], tr: "Ne zaman kalkıyorsun?" },
-    { t: "mc", q: "\"fernsehen\" ne demek?", o: ["uzağa bakmak", "televizyon izlemek", "telefon etmek"], a: 1 },
+    { t: "mc", q: "\"fernsehen\" ne demek?", o: ["uzağa bakmak", "televizyon izlemek", "telefon etmek"], a: 1, ex: "fern (uzak) + sehen (görmek) = televizyon izlemek. Ayrılabilir: Er sieht fern." },
     { t: "listen", de: "Es ist halb drei.", tr: "Saat iki buçuk.", p: "Duyduğun cümleyi yaz." }
   ]
 };
@@ -837,16 +877,21 @@ window.LESSONS["a1-09"] = {
         "<p>✗ Er kannt. &nbsp; ✓ Er <b>kann</b>.</p>"
     }
   ],
+  summary: [
+    "Modal fiil 2. sırada, asıl fiil mastar hâlinde <b>sonda</b>: <i>Ich kann gut schwimmen.</i>",
+    "ich ve er formları aynı: ich kann, er kann.",
+    "<b>muss nicht</b> = zorunda değil; <b>darf nicht</b> = yasak."
+  ],
   exercises: [
-    { t: "fill", q: "Ich ___ gut schwimmen. (können)", a: ["kann"], h: "İyi yüzebilirim." },
-    { t: "fill", q: "Du ___ heute arbeiten. (müssen)", a: ["musst"], h: "Bugün çalışmak zorundasın." },
-    { t: "fill", q: "Er ___ einen Kaffee. (möchten)", a: ["möchte"], h: "O bir kahve istiyor." },
-    { t: "fill", q: "Wir ___ Deutsch lernen. (wollen)", a: ["wollen"], h: "Almanca öğrenmek istiyoruz." },
-    { t: "fill", q: "___ ich hier parken? (dürfen)", a: ["Darf"], h: "Buraya park edebilir miyim? (izin)" },
-    { t: "mc", q: "\"Du musst nicht kommen.\" ne demek?", o: ["Gelmemelisin.", "Gelmek zorunda değilsin.", "Gelemezsin."], a: 1 },
-    { t: "mc", q: "\"Burada sigara içmek yasak.\"", o: ["Hier muss man nicht rauchen.", "Hier darf man nicht rauchen.", "Hier will man nicht rauchen."], a: 1 },
+    { t: "fill", q: "Ich ___ gut schwimmen. (können)", a: ["kann"], h: "İyi yüzebilirim.", ex: "können: ich kann (ek yok). Asıl fiil (schwimmen) sonda." },
+    { t: "fill", q: "Du ___ heute arbeiten. (müssen)", a: ["musst"], h: "Bugün çalışmak zorundasın.", ex: "müssen: du musst." },
+    { t: "fill", q: "Er ___ einen Kaffee. (möchten)", a: ["möchte"], h: "O bir kahve istiyor.", ex: "möchten: er möchte (ich ve er aynı)." },
+    { t: "fill", q: "Wir ___ Deutsch lernen. (wollen)", a: ["wollen"], h: "Almanca öğrenmek istiyoruz.", ex: "wollen: wir wollen. Asıl fiil (lernen) sonda." },
+    { t: "fill", q: "___ ich hier parken? (dürfen)", a: ["Darf"], h: "Buraya park edebilir miyim? (izin)", ex: "İzin sormak için dürfen: Darf ich …? Soruda modal fiil başa geçer." },
+    { t: "mc", q: "\"Du musst nicht kommen.\" ne demek?", o: ["Gelmemelisin.", "Gelmek zorunda değilsin.", "Gelemezsin."], a: 1, ex: "nicht müssen = zorunda olmamak. \"Gelmemelisin\" için: Du darfst nicht kommen." },
+    { t: "mc", q: "\"Burada sigara içmek yasak.\"", o: ["Hier muss man nicht rauchen.", "Hier darf man nicht rauchen.", "Hier will man nicht rauchen."], a: 1, ex: "nicht dürfen = yasak. (nicht müssen = zorunda değil)" },
     { t: "mc", q: "Ich muss heute lange ___.", o: ["arbeite", "arbeiten", "zu arbeiten"], a: 1, ex: "Modal fiilden sonra mastar gelir, zu kullanılmaz." },
-    { t: "mc", q: "Doktor tavsiye ediyor: \"Sie ___ mehr Wasser trinken.\"", o: ["sollen", "wollen", "dürfen"], a: 0 },
+    { t: "mc", q: "Doktor tavsiye ediyor: \"Sie ___ mehr Wasser trinken.\"", o: ["sollen", "wollen", "dürfen"], a: 0, ex: "sollen = başkasının isteği ya da tavsiyesi: Doktor diyor ki …" },
     { t: "order", w: ["Ich", "kann", "heute", "nicht", "kommen"], a: ["Ich kann heute nicht kommen"], tr: "Bugün gelemem." },
     { t: "order", w: ["Willst", "du", "Deutsch", "lernen"], a: ["Willst du Deutsch lernen"], tr: "Almanca öğrenmek istiyor musun?" },
     { t: "listen", de: "Kannst du mir helfen?", tr: "Bana yardım edebilir misin?", p: "Duyduğun soruyu yaz." }
@@ -928,16 +973,21 @@ window.LESSONS["a1-10"] = {
         "<p>✗ eure Vater / euer Mutter &nbsp; ✓ <b>euer</b> Vater / <b>eure</b> Mutter</p>"
     }
   ],
+  summary: [
+    "mein, dein, sein, ihr, unser, euer, ihr, Ihr: ein gibi çekilir (meine Mutter).",
+    "Onun (erkek) → <b>sein</b>; onun (kadın) → <b>ihr</b>.",
+    "Akkusativ eril: mein<b>en</b> Bruder."
+  ],
   exercises: [
-    { t: "fill", q: "Das ist ___ Mutter.", a: ["meine"], h: "Bu benim annem." },
+    { t: "fill", q: "Das ist ___ Mutter.", a: ["meine"], h: "Bu benim annem.", ex: "die Mutter dişil → meine Mutter." },
     { t: "mc", q: "Mehmet und ___ Schwester", o: ["sein", "seine", "ihre"], a: 1, ex: "Sahip erkek (sein), isim dişil (die Schwester) → seine." },
     { t: "fill", q: "Ayşe besucht ___ Vater.", a: ["ihren"], h: "Ayşe babasını ziyaret ediyor. (Akkusativ!)", ex: "Sahip kadın → ihr, eril isim Akkusativ → ihren." },
-    { t: "mc", q: "Wie heißt ___ Bruder? (senin)", o: ["dein", "deine", "deinen"], a: 0 },
-    { t: "fill", q: "___ Kinder gehen in die Schule.", a: ["Unsere"], h: "Bizim çocuklarımız okula gidiyor." },
-    { t: "fill", q: "Ich liebe ___ Sohn.", a: ["meinen"], h: "Oğlumu seviyorum." },
-    { t: "mc", q: "Ist das ___ Auto, Herr Yılmaz? (sizin, resmî)", o: ["Ihr", "ihr", "euer"], a: 0 },
-    { t: "mc", q: "\"die Eltern\" ne demek?", o: ["akrabalar", "anne-baba", "büyükanne ve büyükbaba"], a: 1 },
-    { t: "mc", q: "\"die Tante\" Türkçe'de hangisi olabilir?", o: ["sadece teyze", "hala veya teyze", "kuzen"], a: 1 },
+    { t: "mc", q: "Wie heißt ___ Bruder? (senin)", o: ["dein", "deine", "deinen"], a: 0, ex: "der Bruder eril, burada özne (Nominativ) → dein Bruder." },
+    { t: "fill", q: "___ Kinder gehen in die Schule.", a: ["Unsere"], h: "Bizim çocuklarımız okula gidiyor.", ex: "Çoğul isim (Kinder) → unser + e = unsere." },
+    { t: "fill", q: "Ich liebe ___ Sohn.", a: ["meinen"], h: "Oğlumu seviyorum.", ex: "der Sohn nesne (Akkusativ) → mein + en = meinen Sohn." },
+    { t: "mc", q: "Ist das ___ Auto, Herr Yılmaz? (sizin, resmî)", o: ["Ihr", "ihr", "euer"], a: 0, ex: "Resmî \"sizin\" büyük harfle: Ihr. (ihr küçük harfle = onun (kadın) / onların)" },
+    { t: "mc", q: "\"die Eltern\" ne demek?", o: ["akrabalar", "anne-baba", "büyükanne ve büyükbaba"], a: 1, ex: "die Eltern = anne ve baba birlikte. Hep çoğul kullanılır." },
+    { t: "mc", q: "\"die Tante\" Türkçe'de hangisi olabilir?", o: ["sadece teyze", "hala veya teyze", "kuzen"], a: 1, ex: "Almanca'da amca/dayı ayrımı yok: Onkel. Hala/teyze ayrımı da yok: Tante." },
     { t: "art", n: "Tochter", a: "die", tr: "kız evlat" },
     { t: "order", w: ["Mein", "Bruder", "wohnt", "in", "Hamburg"], a: ["Mein Bruder wohnt in Hamburg"], tr: "Erkek kardeşim Hamburg'da oturuyor." },
     { t: "listen", de: "Ich bin verheiratet und habe zwei Kinder.", tr: "Evliyim ve iki çocuğum var.", p: "Duyduğun cümleyi yaz." }
@@ -1021,17 +1071,22 @@ window.LESSONS["a1-11"] = {
         "<p>✗ Ich helfe dich. &nbsp; ✓ Ich helfe <b>dir</b>.</p>"
     }
   ],
+  summary: [
+    "Dativ: der → <b>dem</b>, die → <b>der</b>, das → <b>dem</b>, çoğul → <b>den</b>.",
+    "aus, bei, mit, nach, seit, von, zu → her zaman Dativ.",
+    "helfen, danken, gehören, gefallen → Dativ: <i>Ich helfe dir.</i>"
+  ],
   exercises: [
-    { t: "fill", q: "Ich fahre mit ___ Bus.", a: ["dem"], h: "Otobüsle gidiyorum. (der Bus)" },
+    { t: "fill", q: "Ich fahre mit ___ Bus.", a: ["dem"], h: "Otobüsle gidiyorum. (der Bus)", ex: "mit her zaman Dativ alır: der Bus → dem Bus." },
     { t: "fill", q: "Ich wohne bei ___ Eltern.", a: ["meinen"], h: "Anne-babamın yanında oturuyorum.", ex: "Çoğul Dativ: meinen." },
-    { t: "fill", q: "Ich gehe ___ Arzt.", a: ["zum"], h: "Doktora gidiyorum. (zu + dem)" },
-    { t: "mc", q: "Ich fahre ___ Berlin.", o: ["zu", "nach", "bei"], a: 1 },
-    { t: "mc", q: "Ich helfe ___. (sana)", o: ["dich", "dir", "du"], a: 1 },
-    { t: "fill", q: "Das Buch gehört ___.", a: ["mir"], h: "Kitap bana ait." },
-    { t: "mc", q: "Wie gefällt ___ Deutschland? (size, resmî)", o: ["Sie", "Ihnen", "Ihr"], a: 1 },
-    { t: "fill", q: "Ich komme gerade ___ der Arbeit.", a: ["von"], h: "Şimdi işten geliyorum." },
-    { t: "fill", q: "Wir gehen ___ Hause.", a: ["nach"], h: "Eve gidiyoruz." },
-    { t: "mc", q: "\"seit\" ne demek?", o: ["-den beri", "-e doğru", "ile"], a: 0 },
+    { t: "fill", q: "Ich gehe ___ Arzt.", a: ["zum"], h: "Doktora gidiyorum. (zu + dem)", ex: "Kişiye ve yerlere gitmek: zu + dem = zum Arzt." },
+    { t: "mc", q: "Ich fahre ___ Berlin.", o: ["zu", "nach", "bei"], a: 1, ex: "Artikelsiz şehir ve ülkelere nach: nach Berlin." },
+    { t: "mc", q: "Ich helfe ___. (sana)", o: ["dich", "dir", "du"], a: 1, ex: "helfen Dativ ister: dir (sana). Türkçe'de de \"sana\" (-e hâli)." },
+    { t: "fill", q: "Das Buch gehört ___.", a: ["mir"], h: "Kitap bana ait.", ex: "gehören Dativ ister: mir (bana). Türkçe'de de \"bana ait\"." },
+    { t: "mc", q: "Wie gefällt ___ Deutschland? (size, resmî)", o: ["Sie", "Ihnen", "Ihr"], a: 1, ex: "gefallen Dativ ister: Ihnen (size, resmî). \"Hoşunuza gidiyor mu?\"" },
+    { t: "fill", q: "Ich komme gerade ___ der Arbeit.", a: ["von"], h: "Şimdi işten geliyorum.", ex: "Bir yerden/kişiden gelmek: von. (aus = bir şeyin içinden, ülke/şehir)" },
+    { t: "fill", q: "Wir gehen ___ Hause.", a: ["nach"], h: "Eve gidiyoruz.", ex: "Eve gitmek: nach Hause. Evde olmak: zu Hause." },
+    { t: "mc", q: "\"seit\" ne demek?", o: ["-den beri", "-e doğru", "ile"], a: 0, ex: "seit = -den beri: seit zwei Jahren (iki yıldır)." },
     { t: "order", w: ["Ich", "wohne", "seit", "zwei", "Jahren", "in", "Köln"], a: ["Ich wohne seit zwei Jahren in Köln"], tr: "İki yıldır Köln'de oturuyorum." },
     { t: "listen", de: "Das schmeckt mir sehr gut.", tr: "Bu çok lezzetli (bana çok iyi geliyor).", p: "Duyduğun cümleyi yaz." }
   ]
@@ -1116,16 +1171,21 @@ window.LESSONS["a1-12"] = {
         "<p>✗ geverstanden &nbsp; ✓ <b>verstanden</b> &nbsp;·&nbsp; ✗ gestudiert &nbsp; ✓ <b>studiert</b></p>"
     }
   ],
+  summary: [
+    "Perfekt = haben/sein (2.) + Partizip II (sonda).",
+    "Partizip: ge-…-t (gemacht) ya da ge-…-en (gegessen); -ieren ve be-/ver- ge- almaz.",
+    "Hareket ve değişim fiilleri <b>sein</b> ile: <i>Ich bin gefahren.</i>"
+  ],
   exercises: [
-    { t: "fill", q: "Ich habe gestern Pizza ___. (essen)", a: ["gegessen"], h: "Dün pizza yedim." },
-    { t: "fill", q: "Wir ___ nach Izmir geflogen.", a: ["sind"], h: "İzmir'e uçtuk." },
-    { t: "fill", q: "Er ___ viel gearbeitet.", a: ["hat"], h: "Çok çalıştı." },
+    { t: "fill", q: "Ich habe gestern Pizza ___. (essen)", a: ["gegessen"], h: "Dün pizza yedim.", ex: "essen düzensiz: gegessen." },
+    { t: "fill", q: "Wir ___ nach Izmir geflogen.", a: ["sind"], h: "İzmir'e uçtuk.", ex: "fliegen hareket bildirir → Perfekt'i sein ile: wir sind geflogen." },
+    { t: "fill", q: "Er ___ viel gearbeitet.", a: ["hat"], h: "Çok çalıştı.", ex: "arbeiten hareket bildirmez → haben: er hat gearbeitet." },
     { t: "mc", q: "Ich ___ um 7 Uhr aufgestanden.", o: ["habe", "bin"], a: 1, ex: "aufstehen bir durum değişikliğidir → sein." },
-    { t: "mc", q: "\"kaufen\" fiilinin Partizip II'si:", o: ["gekauft", "gekaufen", "kaufte"], a: 0 },
+    { t: "mc", q: "\"kaufen\" fiilinin Partizip II'si:", o: ["gekauft", "gekaufen", "kaufte"], a: 0, ex: "Düzenli fiil: ge + kauf + t = gekauft." },
     { t: "mc", q: "\"verstehen\" fiilinin Partizip II'si:", o: ["geversteht", "verstanden", "geverstanden"], a: 1, ex: "ver- ile başlayan fiiller ge- almaz." },
-    { t: "fill", q: "Hast du deine Mutter ___? (anrufen)", a: ["angerufen"], h: "Anneni aradın mı?" },
-    { t: "fill", q: "Wo ___ du gestern gewesen? (sein)", a: ["bist"], h: "Dün neredeydin?" },
-    { t: "mc", q: "\"Dün çok çalıştım.\"", o: ["Ich habe gestern viel gearbeitet.", "Ich bin gestern viel gearbeitet.", "Ich habe gestern viel arbeiten."], a: 0 },
+    { t: "fill", q: "Hast du deine Mutter ___? (anrufen)", a: ["angerufen"], h: "Anneni aradın mı?", ex: "Ayrılabilen fiil: an + ge + rufen = angerufen." },
+    { t: "fill", q: "Wo ___ du gestern gewesen? (sein)", a: ["bist"], h: "Dün neredeydin?", ex: "sein'in Perfekt'i de sein ile kurulur: du bist gewesen." },
+    { t: "mc", q: "\"Dün çok çalıştım.\"", o: ["Ich habe gestern viel gearbeitet.", "Ich bin gestern viel gearbeitet.", "Ich habe gestern viel arbeiten."], a: 0, ex: "arbeiten → haben + gearbeitet. Partizip cümlenin sonunda." },
     { t: "order", w: ["Ich", "habe", "ein", "Auto", "gekauft"], a: ["Ich habe ein Auto gekauft"], tr: "Bir araba aldım." },
     { t: "order", w: ["Gestern", "bin", "ich", "ins", "Kino", "gegangen"], a: ["Gestern bin ich ins Kino gegangen"], tr: "Dün sinemaya gittim." },
     { t: "listen", de: "Was hast du am Wochenende gemacht?", tr: "Hafta sonu ne yaptın?", p: "Duyduğun soruyu yaz." }
