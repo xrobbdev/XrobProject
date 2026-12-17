@@ -1,0 +1,14 @@
+# Render Blueprint: ücretsiz statik site (uyku modu yok, CDN üzerinden sunulur)
+services:
+  - type: web
+    name: almanca-ogren
+    runtime: static
+    buildCommand: echo "Derleme gerekmiyor"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
